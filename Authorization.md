@@ -1,12 +1,10 @@
-# Authorization
-
-## Using cookies
+# Using cookies
 
 To authenticate using cookies, you will need to extract 2 cookies from a browser, `__Secure-3PAPISID` and `__Secure-3PSID`. Both of these are required for the library to authenticate you correctly. After getting these, just use set the `Authorization` field in your `InnerTubeConfiguration` to `InnerTubeAuthorization.SapisidAuthorization("YOUR-__Secure-3PAPISID-COOKIE", "YOUR-__Secure-3PSID-COOKIE")`, and it should work fine! For an example, [you should check this file](https://github.com/kuylar/InnerTube/blob/master/InnerTube.Tests/AuthenticationTests.cs#L10-L20).
 
 > Note: These cookies can expire at any time. Make sure that you have them in a place where you can update them.
 
-## Using a refresh token
+# Using a refresh token
 
 Instead of using cookies that can expire, you can just use a refresh token that works just as well. You can get a refresh token by doing some debugger magic on the YouTube TV app.
 
