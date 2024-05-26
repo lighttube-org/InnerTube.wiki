@@ -1,8 +1,19 @@
 # Using cookies
 
-To authenticate using cookies, you will need to extract 2 cookies from a browser, `__Secure-3PAPISID` and `__Secure-3PSID`. Both of these are required for the library to authenticate you correctly. After getting these, just use set the `Authorization` field in your `InnerTubeConfiguration` to `InnerTubeAuthorization.SapisidAuthorization("YOUR-__Secure-3PAPISID-COOKIE", "YOUR-__Secure-3PSID-COOKIE")`, and it should work fine! For an example, [you should check this file](https://github.com/kuylar/InnerTube/blob/master/InnerTube.Tests/AuthenticationTests.cs#L10-L20).
+> [!WARNING]
+> Cookies authentication in 1.x.x is broken, either update to 2.x.x or use refresh tokens
 
-> Note: These cookies can expire at any time. Make sure that you have them in a place where you can update them.
+To authenticate using cookies, you will need to extract the following cookies from a browser which is logged in to YouTube.
+- SID
+- HSID
+- SSID
+- APISID
+- SAPISID
+
+After getting the cookies, just set the `Authorization` field in your `InnerTubeConfiguration` to `InnerTubeAuthorization.SapisidAuthorization("YOUR-SID-COOKIE", "YOUR-HSID-COOKIE", "YOUR-SSID-COOKIE", "YOUR-APISID-COOKIE", "YOUR-SAPISID-COOKIE")`, and it should work fine! For an example, [you should check this file](https://github.com/lighttube-org/InnerTube/blob/master/InnerTube.Tests/AuthenticationTests.cs#L10-L20).
+
+> [!NOTE]
+> While these cookies have never expired in our tests, its still recommended to use a refresh token instead.
 
 # Using a refresh token
 
@@ -18,19 +29,20 @@ Instead of using cookies that can expire, you can just use a refresh token that 
 2. Go to the sign in prompt located in the sidebar
     ![YouTube TV sign in prompt](https://user-images.githubusercontent.com/52961639/200139155-a2c317f8-2b79-4f60-9b87-029824912397.png)
     * At this point, you should get your browser's DevTools up and switch to the network tab. Make sure that this tab is open BEFORE you sign in, and that persist logs is enabled. ![Sign in prompt with the DevTools open](https://user-images.githubusercontent.com/52961639/200139220-245ce0b5-6da6-4355-813f-bd32ce9bf916.png) 
-3. Follow the instructions on the screen, and look for a new request that goes to `https://www.youtube.com/o/oauth2/token`. There will be a lot of these, check all of them until one of them looks like the following
-    ![Response of a successful log in](https://user-images.githubusercontent.com/52961639/200139326-a6803925-e093-4c25-b3cc-8a77b14767b1.png)
+3. Follow the instructions on the screen, and look for a new request that goes to `https://www.youtube.com/o/oauth2/token`. There will be a lot of these, check all of them until one of them looks like the following  
+![Response of a successful log in](https://user-images.githubusercontent.com/52961639/200139326-a6803925-e093-4c25-b3cc-8a77b14767b1.png)
 4. Put the `refresh_token` from that response inside your `InnerTubeConfiguration`, like so:  
-    ![Code example](https://user-images.githubusercontent.com/52961639/200139396-d8f4f06e-c614-4248-b5df-d9d6140cd250.png)
+![Code example](https://user-images.githubusercontent.com/52961639/200139396-d8f4f06e-c614-4248-b5df-d9d6140cd250.png)
 
 If you did all the steps above correctly, you should now be authorized!
 
 # Using a refresh token (alternative way)
 
 1. Open the YouTube TV website as described above
-2. Run the following JavaScript snippet in your browser's JavaScript console.
+2. Log in to an account
+3. Run the following JavaScript snippet in your browser's JavaScript console.
 ```js
 JSON.parse(localStorage.getItem("yt.leanback.default::last-identity-used")).data.identityCredentials.refreshToken
 ```
-3. Paste the result inside your `InnerTubeConfiguration`, like so:  
+4. Paste the result inside your `InnerTubeConfiguration`, without quotes, like so:  
     ![Code example](https://user-images.githubusercontent.com/52961639/200139396-d8f4f06e-c614-4248-b5df-d9d6140cd250.png)
